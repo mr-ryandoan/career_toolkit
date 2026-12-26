@@ -1,0 +1,71 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Mock Mail API",
+    "description": "A deliberately simple mock of an email API, used only to illustrate the workflow.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://mail.example.com" }
+  ],
+  "paths": {
+    "/v1/messages": {
+      "get": {
+        "tags": ["Messages"],
+        "operationId": "list_messages",
+        "summary": "List Messages",
+        "responses": { "200": { "description": "A list of messages" } }
+      },
+      "post": {
+        "tags": ["Messages"],
+        "operationId": "send_message",
+        "summary": "Send Message",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["to", "subject", "body"],
+                "properties": {
+                  "to": { "type": "string" },
+                  "subject": { "type": "string" },
+                  "body": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Message sent" } }
+      }
+    },
+    "/v1/messages/{message_id}": {
+      "get": {
+        "tags": ["Messages"],
+        "operationId": "get_message",
+        "summary": "Get Message",
+        "parameters": [
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "A single message" } }
+      },
+      "delete": {
+        "tags": ["Messages"],
+        "operationId": "delete_message",
+        "summary": "Delete Message",
+        "parameters": [
+          { "name": "message_id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "204": { "description": "Message deleted" } }
+      }
+    },
+    "/v1/labels": {
+      "get": {
+        "tags": ["Labels"],
+        "operationId": "list_labels",
+        "summary": "List Labels",
+        "responses": { "200": { "description": "A list of labels" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+mock-enterprise-s3-client==1.0.0
