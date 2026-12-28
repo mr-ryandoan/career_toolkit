@@ -40,7 +40,7 @@ Most of my coding nowadays relies on AI-generated output. Instead of micromanagi
 ### <kbd>1</kbd> Domain Knowledge and Language
 I provide the LLM with the domain language and knowledge it needs to understand the environment I am working in. This includes terminology, operating practices, and enterprise-specific constraints.
 
-#### 1.1 — Prompting
+#### **1.1** Prompting
 
 **Example: Domain-Specific Prompt**
 
@@ -54,7 +54,7 @@ I provide the LLM with the domain language and knowledge it needs to understand 
 > `project = <ProjectKey> ORDER BY created DESC, priority DESC, updated DESC`  
 > Generate a monthly summary report. Follow MCP server tool-call limits and break the request down as needed.
 
-#### 1.2 — Capturing Enterprise DevOps Knowledge
+#### **1.2** Capturing Enterprise DevOps Knowledge
 
 For enterprise deployment knowledge, I create reusable skills from useful information in archived chat sessions. These skills capture troubleshooting steps, deployment patterns, environment-specific terminology, and resolutions. I reuse this knowledge when applicable instead of starting from scratch each time.
 
@@ -97,7 +97,7 @@ To minimize micromanaging single-agent code generation, I enforce strict coding 
 
 These guidelines are maintained in the [Code guidelines](./sample-copilot-instructions.md#code-guidelines) section of `sample-copilot-instructions.md`, ensuring the agent applies them across every edit.
 
-#### 2.1 — Explicit loops over complex comprehensions
+#### **2.1** Explicit loops over complex comprehensions
 
 Use explicit loops and `if` statements so the code stays readable for developers unfamiliar with Python idioms. Only use comprehensions when they can be understood at a glance—one loop, no nesting.
 
@@ -116,7 +116,7 @@ for group in groups:
 evens = [i for i in range(10) if i % 2 == 0]
 ```
 
-#### 2.2 — Inline and literal
+#### **2.2** Inline and literal
 
 Keep existing logic and spell out full key names as string literals, instead of adding helpers, maps, or indirection that force readers to jump around the file. I enforce this when the codebase is simple so that it does not need code jumps or a separate file to maintain config settings.
 
@@ -130,7 +130,7 @@ service_user = os.getenv("SERVICE_USER")
 service_pass = os.getenv("SERVICE_PASS")
 ```
 
-#### 2.3 — Consistent environment variable handling
+#### **2.3** Consistent environment variable handling
 
 Read environment variables with `os.getenv`, and use `os.environ` only when writing.
 
@@ -142,7 +142,7 @@ api_url = os.getenv("API_URL")
 os.environ.setdefault("API_URL", "https://api.example.com")
 ```
 
-#### 2.4 — Separating test data from test steps
+#### **2.4** Separating test data from test steps
 
 Assign the input to a named variable first, then pass the variable, so the test data stays separate from the navigation steps.
 
@@ -155,7 +155,7 @@ test_prompt = "hello world"
 chat.get_by_role("textbox").fill(test_prompt)
 ```
 
-#### 2.5 — Non-deterministic output assertions
+#### **2.5** Non-deterministic output assertions
 
 Match the stable keyword with a case-insensitive regex, never an exact sentence, as wording can change between LLM runs.
 
@@ -175,14 +175,14 @@ I use linting to catch mechanical failures early, such as formatting issues, inv
 
 Example (from the [Linting and validation](./sample-copilot-instructions.md#linting-and-validation) section of `sample-copilot-instructions.md`):
 
-#### 3.1 — Linting and validation
+#### **3.1** Linting and validation
 
 - Treat configured lint, formatting, and type-check rules as required.
 - Before finishing code changes, run the applicable checks. For this repository, use the local virtual environment and run the focused pytest command that covers the change.
 
 If a lint, formatting, type-check, or test command fails, fix the underlying issue and never suppress or bypass the check.
 
-#### 3.2 — Unused imports
+#### **3.2** Unused imports
 
 ```python
 # Before: unused imports remain
@@ -198,7 +198,7 @@ import re
 from playwright.sync_api import expect
 ```
 
-#### 3.3 — Broad exception handling
+#### **3.3** Broad exception handling
 
 ```python
 # Before: catches every exception and hides the failure
@@ -215,7 +215,7 @@ except TimeoutError as error:
     raise
 ```
 
-#### 3.4 — Formatting
+#### **3.4** Formatting
 
 ```python
 # Before: missing argument spacing
@@ -233,7 +233,7 @@ def create_agent(name, description):
 
 I never assume generated code is correct just because it runs locally on my enterprise laptop. Instead, I validate results through testing, code reviews, and runtime evidence from an environment that closely mirrors cloud settings and resource limits. See the [Verification](./sample-copilot-instructions.md#verification) section of `sample-copilot-instructions.md`.
 
-#### 4.1 — Focused tests
+#### **4.1** Focused tests
 
 ```powershell
 # Run only the test that covers the change
@@ -251,7 +251,7 @@ def calculate_total(subtotal):
     return subtotal * (1 + TAX_RATE)
 ```
 
-#### 4.2 — Verifying assumptions
+#### **4.2** Verifying assumptions
 
 ```python
 # Before: guessed the variable's format
@@ -261,7 +261,7 @@ api_url = "https://" + os.getenv("API_HOST") + "/v1"
 api_url = os.getenv("API_HOST")
 ```
 
-#### 4.3 — Observable outcomes (UI testing related)
+#### **4.3** Observable outcomes (UI testing related)
 
 ```python
 # Before: fixed delay, passes or fails depending on speed
@@ -273,7 +273,7 @@ page.click("#save")
 expect(page.get_by_text("Saved")).to_be_visible()
 ```
 
-#### 4.4 — Environment checks
+#### **4.4** Environment checks
 
 ```dockerfile
 # Before: build environment may not match the cloud
@@ -293,7 +293,7 @@ docker build -t my-python-app .
 docker run --rm my-python-app python -m pip config list -v
 ```
 
-#### 4.5 — Git status check before pushing
+#### **4.5** Git status check before pushing
 
 ```powershell
 # review changes and generated output before pushing
@@ -314,7 +314,7 @@ git status --short
 
 Documentation is part of the code, so keeping it current is a rule, not an afterthought.
 
-#### 5.1 — [Project map](./sample-copilot-instructions.md#project-map) from `sample-copilot-instructions.md`
+#### **5.1** [Project map](./sample-copilot-instructions.md#project-map) from `sample-copilot-instructions.md`
 
 Every project starts with a Project Map section that lists each key file and folder alongside a one-line purpose. This gives new contributors and AI agents an immediate overview of the layout without having to search the entire repository. The Project Map must be updated whenever a new file, fixture, marker, or CLI flag is added.
 ```markdown
@@ -325,7 +325,7 @@ Every project starts with a Project Map section that lists each key file and fol
 - `generated/`: generated code, never hand-edited.
 ```
 
-#### 5.2 — [Keep these in sync](./sample-copilot-instructions.md#keep-these-in-sync) from `sample-copilot-instructions.md`
+#### **5.2** [Keep these in sync](./sample-copilot-instructions.md#keep-these-in-sync) from `sample-copilot-instructions.md`
 
 A sync rule updates related documentation files together, so one change does not leave the others stale.
 
