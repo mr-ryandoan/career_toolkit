@@ -24,7 +24,7 @@ Using the rules I developed through regular AI use, I apply my skills in the fol
         - [3.3 Broad exception handling](#33-broad-exception-handling)
         - [3.4 Formatting](#34-formatting)
     - [4. Verification - Double-checking output](#4-verification---double-checking-output)
-        - [4.1 Focused tests](#41-focused-tests)
+        - [4.1 Use focused tests to verify fixes](#41-use-focused-tests-to-verify-fixes)
         - [4.2 Verifying assumptions](#42-verifying-assumptions)
         - [4.3 Observable outcomes (UI testing related)](#43-observable-outcomes-ui-testing-related)
         - [4.4 Environment checks](#44-environment-checks)
@@ -231,9 +231,9 @@ def create_agent(name, description):
 
 ## <kbd>4</kbd> Verification - Double-checking output
 
-I never assume generated code is correct just because it runs locally on my enterprise laptop. Instead, I validate results through testing, code reviews, and runtime evidence from an environment that closely mirrors cloud settings and resource limits. See the [Verification](./sample-copilot-instructions.md#verification) section of `sample-copilot-instructions.md`.
+I never assume generated code is correct simply because it runs locally on my enterprise laptop. Instead, I validate results through testing, code reviews, and runtime evidence from an environment that closely mirrors cloud settings and resource limits. See the [Verification](./sample-copilot-instructions.md#verification) section of `sample-copilot-instructions.md`.
 
-#### **4.1** Focused tests
+#### **4.1** Use focused tests to verify fixes
 
 ```powershell
 # Run only the test that covers the change
@@ -241,17 +241,33 @@ I never assume generated code is correct just because it runs locally on my ente
 ```
 
 ```python
-# Before: failure hidden by a skip
-@pytest.mark.skip(reason="flaky")
-def test_total_includes_tax():
-    assert calculate_total(100) == 108
+# Before: tax is applied twice
+TAX_RATE = 0.13
 
-# After: root cause fixed (tax rate was applied twice)
+def calculate_total(subtotal):
+    total_with_tax = subtotal * (1 + TAX_RATE)
+    return total_with_tax * (1 + TAX_RATE)
+
+def test_total_includes_tax():
+    assert calculate_total(100) == 113
+
+# After: logic is fixed and test must pass
+TAX_RATE = 0.13
+
 def calculate_total(subtotal):
     return subtotal * (1 + TAX_RATE)
+
+def test_total_includes_tax():
+    assert calculate_total(100) == 113
 ```
 
 #### **4.2** Verifying assumptions
+
+`.sample-env`
+
+```dotenv
+API_HOST=https://api.example.com/v1
+```
 
 ```python
 # Before: guessed the variable's format
