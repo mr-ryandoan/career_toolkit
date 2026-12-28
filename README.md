@@ -37,7 +37,7 @@ Using the rules I developed through regular AI use, I apply my skills in the fol
 
 Most of my coding nowadays relies on AI-generated output. Instead of micromanaging a single generative AI session, I use a prompt framework supported by context files such as [sample-copilot-instructions.md](./sample-copilot-instructions.md) and `skills.md`.
 
-### <kbd>1</kbd> Domain Knowledge and Language
+## <kbd>1</kbd> Domain Knowledge and Language
 I provide the LLM with the domain language and knowledge it needs to understand the environment I am working in. This includes terminology, operating practices, and enterprise-specific constraints.
 
 #### **1.1** Prompting
@@ -86,7 +86,7 @@ description: Use when planning CI/CD pipelines, Kubernetes deployments, or API t
 
 ---
 
-### <kbd>2</kbd> Code Readability and Optimization
+## <kbd>2</kbd> Code Readability and Optimization
 
 To minimize micromanaging single-agent code generation, I enforce strict coding guidelines that balance readability, optimization, and semantics. These rules are driven by:
 
@@ -169,7 +169,7 @@ expect(reply).to_contain_text(re.compile(r"hello|hi|hey", re.IGNORECASE))
 
 ---
 
-### <kbd>3</kbd> Linting - Catching mechanical failures
+## <kbd>3</kbd> Linting - Catching mechanical failures
 
 I use linting to catch mechanical failures early, such as formatting issues, invalid patterns, and common code-quality problems.
 
@@ -229,7 +229,7 @@ def create_agent(name, description):
 
 ---
 
-### <kbd>4</kbd> Verification - Double-checking output
+## <kbd>4</kbd> Verification - Double-checking output
 
 I never assume generated code is correct just because it runs locally on my enterprise laptop. Instead, I validate results through testing, code reviews, and runtime evidence from an environment that closely mirrors cloud settings and resource limits. See the [Verification](./sample-copilot-instructions.md#verification) section of `sample-copilot-instructions.md`.
 
@@ -310,13 +310,13 @@ git status --short
 
 ---
 
-### <kbd>5</kbd> Documentation - Keeping humans and agents aligned
+## <kbd>5</kbd> Documentation - Keeping humans and agents aligned
 
 Documentation is part of the code, so keeping it current is a rule, not an afterthought.
 
-#### **5.1** [Project map](./sample-copilot-instructions.md#project-map) from `sample-copilot-instructions.md`
+#### **5.1** Project map
 
-Every project starts with a Project Map section that lists each key file and folder alongside a one-line purpose. This gives new contributors and AI agents an immediate overview of the layout without having to search the entire repository. The Project Map must be updated whenever a new file, fixture, marker, or CLI flag is added.
+Every project starts with a [Project Map](./sample-copilot-instructions.md#project-map) that lists each key file and folder alongside a one-line purpose. This gives new contributors and AI agents an immediate overview of the layout without having to search the entire repository. The Project Map must be updated whenever a new file, fixture, marker, or CLI flag is added.
 ```markdown
 # Project map
 
@@ -325,9 +325,9 @@ Every project starts with a Project Map section that lists each key file and fol
 - `generated/`: generated code, never hand-edited.
 ```
 
-#### **5.2** [Keep these in sync](./sample-copilot-instructions.md#keep-these-in-sync) from `sample-copilot-instructions.md`
+#### **5.2** Keep these in sync
 
-A sync rule updates related documentation files together, so one change does not leave the others stale.
+A [sync rule](./sample-copilot-instructions.md#keep-these-in-sync) updates related documentation files together, so one change does not leave the others stale.
 
 ```markdown
 # Keep these in sync
@@ -344,7 +344,7 @@ A sync rule updates related documentation files together, so one change does not
 
 - **Token optimizing** ([example](./high_level_examples/token-optimizing/token-optimizing.md), rules in the [Token optimizing](./sample-copilot-instructions.md#token-optimizing) section of `sample-copilot-instructions.md`)
 
-  | | |
+  | **Aspect** | **Description** |
   |---|---|
   | **Problem** | Searching large generated code uses many prompt tokens. |
   | **Solution** | Generate an interface file that lists every API endpoint. Have the prompt read it first and open a generated module only when it needs details. |
@@ -352,7 +352,7 @@ A sync rule updates related documentation files together, so one change does not
 
 - **Reusable code via Artifactory** ([example](./high_level_examples/reusable-code-via-artifactory/reusable-code-via-artifactory.md))
 
-  | | |
+  | **Aspect** | **Description** |
   |---|---|
   | **Problem** | Shared code is duplicated or maintained separately across projects. |
   | **Solution** | Package it as a reusable resource, such as a Maven or pip package, and publish it to a central repository. |
@@ -360,7 +360,7 @@ A sync rule updates related documentation files together, so one change does not
 
 - **Service desk agent** ([example](./high_level_examples/service-desk-agent/service-desk-agent.md))
 
-  | | |
+  | **Aspect** | **Description** |
   |---|---|
   | **Problem** | A shared Jira Service Desk portal gets 20+ tickets a day across several teams. Manually finding my tickets takes about an hour. |
   | **Solution** | A scheduled agent applies my ownership rules to Jira tickets through Jira MCP, then sends my ticket report to me via Slack. |
