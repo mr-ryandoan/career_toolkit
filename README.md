@@ -31,7 +31,7 @@ Using the rules I developed through regular AI use, I apply my skills in the fol
         - [4.5 Git status check before pushing](#45-git-status-check-before-pushing)
     - [5. Documentation - Keeping humans and agents aligned](#5-documentation---keeping-humans-and-agents-aligned)
         - [5.1 Project map](#51-project-map)
-        - [5.2 Sync rule](#52-sync-rule)
+        - [5.2 Keep these in sync](#52-keep-these-in-sync)
 
 ## CODING RULES
 
