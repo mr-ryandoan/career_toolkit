@@ -11,8 +11,8 @@ Large generated code is expensive to search. This example shows how I keep the t
 
 ## The workflow
 
-1. **Convert the API specification into generated code.** A Python package is used to turn `api-spec.json` into Python modules (`messages.py` and `labels.py`). This example omits the generation script to reduce complexity; it represents a precursor step that was already completed before the generated code was added.
-2. **Create an interface file.** In a complete implementation, a small script reads the same specification and writes `endpoints.md`, containing the HTTP method, path, operation ID, module, and summary for every endpoint. The interface-generation script is also omitted, so it is documented as a high-level precursor step rather than included as executable project code. Whenever the client is regenerated, the script should regenerate the interface file so the two outputs do not drift.
+1. **Convert the API specification into generated code.** A Python package turns `api-spec.json` into Python modules (`messages.py` and `labels.py`). The generation script is omitted for simplicity; this precursor step was completed before the generated code was added.
+2. **Create an interface file.** A small script reads the specification and writes `endpoints.md` with the HTTP method, path, operation ID, module, and summary for every endpoint. The script is omitted for simplicity. Whenever the client is regenerated, regenerate the interface file too so the outputs do not drift.
 3. **Point the prompt at the interface file first.** The prompt reads `endpoints.md` to find the right endpoint and opens a single generated module only when it needs the details.
 
 ## Why

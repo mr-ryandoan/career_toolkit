@@ -1,6 +1,6 @@
 # Reusable code via Artifactory
 
-When code is reused across many projects and I want it to be reusable across my team, I often package it as a reusable resource. Whether it is through Maven or pip, the goal is a single central resource for reusable code, so that all edits happen in one place and are shared across every project.
+When code is shared across projects, I package it as a reusable resource for the team. Whether I use Maven or pip, the goal is to keep the code in one central place so every project can use it and updates happen once.
 
 This example uses a mock Python module that connects to a mock enterprise S3 bucket, a `pyproject.toml` to make it a package, and a mock enterprise Artifactory.
 
@@ -65,7 +65,7 @@ from mock_enterprise_s3 import MockEnterpriseS3Client
 
 client = MockEnterpriseS3Client("reports-bucket")
 client.create_object("2026/summary.txt", b"hello")
-print(client.list_objects("2026/"))
+# ... additional logic
 ```
 
 ## Why

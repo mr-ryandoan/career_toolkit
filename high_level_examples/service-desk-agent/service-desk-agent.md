@@ -11,32 +11,29 @@ The Jira Service Desk (JSD) portal gets about 20 new tickets every day, not coun
 - MCP developers
 - Our contractors
 
-I used to triage the list by hand, applying a set of ownership rules to decide which tickets were mine. That took about an hour every day.
+I used to triage the list by hand, applying a set of ownership rules to decide which tickets were mine. That took about an hour a day.
 
 ## The solution
 
-An agent applies those same ownership rules for me and posts a daily report of only my tickets. Filtering the list automatically saves about one hour of triaging ticket reports every day.
+An agent applies those same ownership rules and posts a daily report of only my tickets, saving about an hour of triage each day.
 
-The ownership rules live in the agent's built-in `skill.md` file, so the criteria are written down once, reused on every run, and refined as new cases appear. A Jira MCP server is also attached to the agent, and is a one-time setup step.
+The ownership rules live in the agent's built-in `skill.md` file, so the criteria are written down once, reused on every run, and refined as new cases appear. Attaching a Jira MCP server to the agent is a one-time setup step.
 
 ## The flow
 
 ```text
 +--------------------+
-
 | Elastic Watcher    |  scheduled trigger (cron)
 | (daily schedule)   |
 +--------------------+
           |
           v
 +--------------------+
-
 | Cron job script    |  starts the run
 +--------------------+
           |
           v
 +----------------------------------+
-
 | Agent                            |
 |  - skill.md (ownership rules)    |
 |  - attached Jira MCP server      |
@@ -44,13 +41,11 @@ The ownership rules live in the agent's built-in `skill.md` file, so the criteri
           |  reads JSD tickets, applies the rules
           v
 +--------------------+
-
 | Agent response     |  report of tickets that belong to me
 +--------------------+
           |
           v
 +---------------------------------+
-
 | Slack bot (Slack bot API)       |
 | posts the report to a channel   |
 +---------------------------------+
@@ -61,11 +56,11 @@ The ownership rules live in the agent's built-in `skill.md` file, so the criteri
 3. **Triage:** the agent pulls the day's JSD tickets through the Jira MCP and applies the ownership rules from `skill.md` to pick out mine.
 4. **Report:** the job takes the agent's response and posts it to a Slack channel as a Slack bot, using the Slack bot API.
 
-## High-level rules of Ownership
+## High-level ownership rules
 
 The rules are summarized and generalized here.
 
-Hypothetical scenario: I own support for a web email service and we will call it Bank mail, and the shared portal gets tickets for many teams. For each ticket the agent runs these checks in order, and the first match decides:
+Hypothetical scenario: I own support for a web email service called Bank Mail, and the shared portal gets tickets for many teams. For each ticket, the agent runs these checks in order, and the first match decides:
 
 1. Assigned to me: **owned**.
 2. Assigned to someone else: **not mine** (still counted for pattern analysis).
