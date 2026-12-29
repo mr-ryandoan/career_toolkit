@@ -324,13 +324,16 @@ Documentation is part of the code, so keeping it current is a rule, not an after
 
 #### **5.1** Project map
 
-Every project starts with a [Project Map](./sample-copilot-instructions.md#project-map) that lists each key file and folder alongside a one-line purpose. This gives new contributors and AI agents an immediate overview of the layout without having to search the entire repository. The Project Map must be updated whenever a new file, fixture, marker, or CLI flag is added.
+Every project starts with a [Project Map](./sample-copilot-instructions.md#project-map) that lists each key file and folder alongside a one-line purpose. This gives new contributors and AI agents an immediate overview of the layout without having to search the entire repository. Update the Project Map when key files or folders are added, removed, or renamed.
 ```markdown
 # Project map
 
-- `conftest.py`: CLI flags, shared fixtures, and report hooks.
-- `pytest.ini`: test discovery, logging, timeouts, and registered markers.
-- `generated/`: generated code, never hand-edited.
+- `README.md`: the portfolio write-up of my AI-assisted engineering practices.
+- `sample-copilot-instructions.md`: this sample instructions file.
+- `high_level_examples/token-optimizing/`: the token optimizing example.
+  - `token-optimizing.md`: the workflow and purpose.
+  - `api-spec.json`: the mock API spec.
+  - ...
 ```
 
 #### **5.2** Keep these in sync
