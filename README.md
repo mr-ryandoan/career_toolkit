@@ -235,30 +235,22 @@ I never assume generated code is correct simply because it runs locally on my en
 
 #### **4.1** Use focused tests to verify fixes
 
-```powershell
-# Run only the test that covers the change
-.\.venv\Scripts\python.exe -m pytest tests/test_orders.py::test_total_includes_tax
+```python
+# Before: crashes on empty list (IndexError)
+def get_first_item(items):
+    return items[0]
+
+# After: safely returns None
+def get_first_item(items):
+    return items[0] if items else None
+
+def test_get_first_item_empty():
+    assert get_first_item([]) is None
 ```
 
-```python
-# Before: tax is applied twice
-TAX_RATE = 0.13
-
-def calculate_total(subtotal):
-    total_with_tax = subtotal * (1 + TAX_RATE)
-    return total_with_tax * (1 + TAX_RATE)
-
-def test_total_includes_tax():
-    assert calculate_total(100) == 113
-
-# After: logic is fixed and test must pass
-TAX_RATE = 0.13
-
-def calculate_total(subtotal):
-    return subtotal * (1 + TAX_RATE)
-
-def test_total_includes_tax():
-    assert calculate_total(100) == 113
+```powershell
+# Run focused test
+.\.venv\Scripts\python.exe -m pytest -k test_get_first_item_empty
 ```
 
 #### **4.2** Verifying assumptions
