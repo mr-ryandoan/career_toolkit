@@ -88,11 +88,11 @@ description: Use when planning CI/CD pipelines, Kubernetes deployments, or API t
 
 ## <kbd>2</kbd> Code Readability and Optimization
 
-To minimize micromanaging single-agent code generation, I enforce strict coding guidelines that balance readability, optimization, and semantics. These rules are driven by:
+To minimize micromanaging single-agent code generation, I enforce strict coding guidelines that balance readability, optimization, and semantics. These rules allow for:
 
 - Quick debugging when agentic coding produces output that requires occasional human review.
 - Appropriate performance and resource usage based on the scale of project requirements.
-- Reduced language-specific semantics so that developers with various experience backgrounds can easily contribute.
+- Reduced language-specific semantics so that developers with various experience backgrounds can contribute easily.
 - Clear error handling, consistency with codebase, and maintainable structure.
 
 These guidelines are maintained in the [Code guidelines](./sample-copilot-instructions.md#code-guidelines) section of `sample-copilot-instructions.md`, ensuring the agent applies them across every edit.
