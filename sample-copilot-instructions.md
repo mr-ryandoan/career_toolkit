@@ -64,4 +64,4 @@ When you add a net-new file, fixture, marker, or CLI flag, add a one-line entry 
 # Token optimizing
 
 - For endpoint lookups, read `endpoints.md` first and do not grep the generated code; open a module only for details.
-- Generated code is never hand-edited. When generation automation exists, regenerate the client and `endpoints.md` together so the index never drifts.
+- Generated code and `endpoints.md` are never hand-edited. Generate `endpoints.md` from `api-spec.json`; when generation automation exists, regenerate the client and the interface file together so they never drift.

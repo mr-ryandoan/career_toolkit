@@ -32,9 +32,9 @@ The same idea scales: the larger the generated client, the more tokens the inter
 
 ## Keeping it in sync
 
-The interface file is generated, not hand-written. These rules are located in `.github/copilot-instructions.md`, which tells the agent to read it first:
+The interface file is generated, not hand-written. These rules are located in [Token Optimizing](../../sample-copilot-instructions.md#token-optimizing) in `sample-copilot-instructions.md`, which tells the agent to read it first:
 
 ```markdown
 - For endpoint lookups, read `endpoints.md` first and do not grep the generated code; open a module only for details.
-- Generated code is never hand-edited.
+- Generated code and `endpoints.md` are never hand-edited. Generate `endpoints.md` from `api-spec.json`; when generation automation exists, regenerate the client and the interface file together so they never drift.
 ```
