@@ -103,7 +103,7 @@ Example tickets:
 | B | Assigned to a teammate | Check 2 | **not mine** |
 | C | Unassigned feature request, no error | Check 3 | **not mine** |
 | D | Unassigned, "attachment upload fails" | Check 4, `attachments_1` | **owned** |
-| E | Unassigned, "I get a permission error" | Check 4, `permissions_1` | **likely**, since the code is missing |
+| E | Unassigned, "I get a permission error" | Check 5, `permissions_1` | **likely**, since the code is missing |
 
 The agent never guesses on thin or truncated text, and it only reads tickets, never changes them.
 
