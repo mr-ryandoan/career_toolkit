@@ -1,6 +1,6 @@
 # Project map
 
-- `career-portfolio.md`: the portfolio write-up of my AI-assisted engineering practices.
+- `README.md`: the portfolio write-up of my AI-assisted engineering practices.
 - `sample-copilot-instructions.md`: this sample instructions file.
 - `high_level_examples/token-optimizing/`: the token optimizing example.
   - `token-optimizing.md`: the workflow and purpose.
@@ -20,7 +20,7 @@ When you add a net-new file, fixture, marker, or CLI flag, add a one-line entry 
 # Running commands
 
 - Always run Python, pytest, and pip from the project's local venv, never a global interpreter.
-- Example: `.\.venv\Scripts\python.exe -m pytest tests/test_orders.py`.
+- Example focused test command (replace the test name with the one covering the change): `.\.venv\Scripts\python.exe -m pytest -k test_get_first_item_empty`.
 - Never print proxy or credential environment variables in output.
 
 # Linting and validation

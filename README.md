@@ -342,7 +342,7 @@ A [sync rule](./sample-copilot-instructions.md#keep-these-in-sync) updates relat
 
 - A new or renamed CLI flag, marker, or fixture updates `conftest.py`, `pytest.ini`, and `README.md`. (for pytest settings)
 - A test case that is added, renamed, or removed also updates its list in `features.MD`. (in UI testing I have my test suites sorted by feature)
-- A new dependency goes in `requirements.txt`.
+- A new dependency updates the project dependency manifest: `requirements.txt` for pip-only examples, `pyproject.toml` for packaged Python projects, or the equivalent manifest for another ecosystem.
 - After a rename, search the whole repo for the old name, including comments and docs.
 ```
 
