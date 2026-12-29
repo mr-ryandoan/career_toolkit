@@ -17,7 +17,7 @@ I used to triage the list by hand, applying a set of ownership rules to decide w
 
 An agent applies those same ownership rules and posts a daily report of only my tickets, saving about an hour of triage each day.
 
-The ownership rules live in the agent's built-in `skill.md` file, so the criteria are written down once, reused on every run, and refined as new cases appear. Attaching a Jira MCP server to the agent is a one-time setup step.
+The ownership rules live in the agent's built-in [skill.md](skill.md) file, so the criteria are written down once, reused on every run, and refined as new cases appear. Attaching a Jira MCP server to the agent is a one-time setup step.
 
 ## The flow
 

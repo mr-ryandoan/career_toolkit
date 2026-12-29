@@ -35,7 +35,7 @@ Using the rules I developed through regular AI use, I apply my skills in the fol
 
 ## CODING RULES
 
-Most of my coding nowadays relies on AI-generated output. Instead of micromanaging a single generative AI session, I use a prompt framework supported by context files such as [sample-copilot-instructions.md](./sample-copilot-instructions.md) and `skills.md`.
+Most of my coding nowadays relies on AI-generated output. Instead of micromanaging a single generative AI session, I use a prompt framework supported by context files such as [sample-copilot-instructions.md](./sample-copilot-instructions.md) and [skill.md](./high_level_examples/service-desk-agent/skill.md).
 
 ## <kbd>1</kbd> Domain Knowledge and Language
 I provide the LLM with the domain language and knowledge it needs to understand the environment I am working in. This includes terminology, operating practices, and enterprise-specific constraints.
