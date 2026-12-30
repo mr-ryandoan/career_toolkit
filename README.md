@@ -303,7 +303,7 @@ docker run --rm my-python-app python -m pip config list -v
 
 #### **4.5** Git SCM sanity checks
 
-Before integrating work on a shared branch, fetch the latest remote commits and review them. Fetching updates remote-tracking branches; it does not change your working files or integrate the commits. Summarize the fetched commits and relevant file diffs for the developer, then wait for their approval before merging or rebasing. Before pushing, review `git status` and give the developer an overview of the pending changes; wait for their approval before continuing with the push.
+I fetch and review remote commits before integrating shared work. I compare the commits and relevant diffs with my changes, then decide whether they align before merging or rebasing. Before pushing, I review `git status` to confirm the intended changes are finalized and generated files or local secrets are excluded.
 
 ```bash
 # check which branch you are on and whether your working tree has local changes
@@ -316,10 +316,10 @@ git fetch
 git log --oneline 'HEAD..@{u}'
 git diff 'HEAD..@{u}' -- path/to/shared_util.py
 
-# after developer review and approval, merge if there are commits to integrate; otherwise skip
+# merge only after confirming the fetched commits align with your changes
 git merge '@{u}'
 
-# review working-tree changes and generated output; summarize this status for the developer before pushing
+# confirm the intended changes are finalized and generated output or secrets are excluded
 git status --short
 
 # Example output: these pending local changes may be unrelated to the merge

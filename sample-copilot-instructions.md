@@ -59,8 +59,8 @@ When you add a net-new file, fixture, marker, or CLI flag, add a one-line entry 
 - Verify assumptions against existing code and configuration before changing behavior.
 - Verify observable outcomes, such as a UI state or returned result, instead of relying on fixed delays.
 - Check that the build environment matches the cloud: an actively maintained, CVE-clean base image, the pip index settings, the proxy and certs, and the mirrors configured in the Dockerfile.
-- Before integrating work on a shared branch, run `git fetch` and review the upstream commits and relevant file diff. Fetching updates remote-tracking branches but does not change working files. Summarize the fetched commits and relevant diffs for the developer and wait for approval before merging the upstream branch or rebasing unshared commits according to the team workflow; resolve conflicts before continuing.
-- Run `git status` before every push, summarize the pending changes for the developer, and wait for approval before pushing. Confirm only finalized changes will go up and identify anything that belongs in `.gitignore`.
+- Before integrating work on a shared branch, run `git fetch` and review the upstream commits and relevant file diff. Fetching updates remote-tracking branches but does not change working files. Present an overview of the fetched commits and relevant diffs for my review, then wait for my decision before merging the upstream branch or rebasing unshared commits according to the team workflow; resolve conflicts before continuing.
+- Run `git status` before every push and present an overview of pending changes for my review. Wait for my decision before pushing, and confirm only finalized changes will go up and anything that belongs in `.gitignore` is handled.
 
 # Token optimizing
 
