@@ -28,7 +28,7 @@ Using the rules I developed through regular AI use, I apply my skills in the fol
         - [4.2 Verifying assumptions](#42-verifying-assumptions)
         - [4.3 Observable outcomes (UI testing related)](#43-observable-outcomes-ui-testing-related)
         - [4.4 Environment checks](#44-environment-checks)
-        - [4.5 Git status check before pushing](#45-git-status-check-before-pushing)
+        - [4.5 Git SCM sanity checks](#45-git-scm-sanity-checks)
     - [5. Documentation - Keeping humans and agents aligned](#5-documentation---keeping-humans-and-agents-aligned)
         - [5.1 Project map](#51-project-map)
         - [5.2 Keep these in sync](#52-keep-these-in-sync)
@@ -301,18 +301,33 @@ docker build -t my-python-app .
 docker run --rm my-python-app python -m pip config list -v
 ```
 
-#### **4.5** Git status check before pushing
+#### **4.5** Git SCM sanity checks
 
-```powershell
-# review changes and generated output before pushing
+Before integrating work on a shared branch, fetch the latest remote commits and review them. Fetching updates remote-tracking branches; it does not change your working files or integrate the commits. Summarize the fetched commits and relevant file diffs for the developer, then wait for their approval before merging or rebasing. Before pushing, review `git status` and give the developer an overview of the pending changes; wait for their approval before continuing with the push.
+
+```bash
+# check which branch you are on and whether your working tree has local changes
+git status --short --branch
+
+# update remote-tracking branches without changing your working files
+git fetch
+
+# review commits fetched from the branch you track
+git log --oneline 'HEAD..@{u}'
+git diff 'HEAD..@{u}' -- path/to/shared_util.py
+
+# after developer review and approval, merge if there are commits to integrate; otherwise skip
+git merge '@{u}'
+
+# review working-tree changes and generated output; summarize this status for the developer before pushing
 git status --short
 
-# Before: generated output and local secrets are visible
+# Example output: these pending local changes may be unrelated to the merge
  M conftest.py
 ?? test_results/
 ?? .env
 
-# After: conftest.py is an intended change. Since test_results/ and .env are generated output and local secrets, they get added to .gitignore instead of being committed
+# After adding test_results/ and .env to .gitignore, only the intended conftest.py change remains
  M conftest.py
 ```
 
